@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_08_26_170651) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_195501) do
   create_table "active_storage_attachments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -48,6 +48,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_26_170651) do
     t.bigint "user_id", null: false
     t.boolean "verified", default: false, null: false
     t.index ["user_id"], name: "index_user_credentials_on_user_id"
+  end
+
+  create_table "user_permissions", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.boolean "active", default: false, null: false
+    t.boolean "admin", default: false, null: false
+    t.datetime "created_at", null: false
+    t.json "notes"
+    t.integer "role", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_user_permissions_on_user_id"
   end
 
   create_table "user_profile_links", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -109,6 +120,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_26_170651) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "user_credentials", "users"
+  add_foreign_key "user_permissions", "users"
   add_foreign_key "user_profile_links", "user_profiles"
   add_foreign_key "user_profiles", "users"
   add_foreign_key "user_settings", "users"

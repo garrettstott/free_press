@@ -1,8 +1,10 @@
-User.all.each do |user|
-  user.user_settings.update!(
+User.all.last(5).each do |user|
+  user.user_setting.update!(
     comment: true,
-    contributor: false,
+    contributor: true,
     locked: false,
     notes: {}
   )
 end
+
+puts "UserSetting: #{UserSetting.all.count}"

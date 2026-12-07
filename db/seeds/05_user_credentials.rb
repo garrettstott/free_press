@@ -1,4 +1,5 @@
 User.all.each do |user|
+  next if user.user_credentials.any?
   user.user_credentials.create!(
     verified: false,
     name: Faker::Name.name,
@@ -6,3 +7,5 @@ User.all.each do |user|
     notes: {}
   )
 end
+
+puts "UserCredential: #{UserCredential.all.count}"

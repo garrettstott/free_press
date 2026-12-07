@@ -17,6 +17,9 @@ Dir.glob("#{Rails.root}/db/seeds/*.rb").each do |ruby_file|
   File.open(ruby_file, "r") do |file|
     eval(file.read)
     puts "Finished: #{ruby_file.split('/').last}"
+    puts "\n"
+    puts "-----------------------------------------"
+    puts "\n"
   end
 end
 

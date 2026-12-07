@@ -3,3 +3,5 @@ User.all.each do |user|
     bio: Faker::Lorem.paragraph
   )
 end
+
+puts "UserProfile: #{UserProfile.all.count}"

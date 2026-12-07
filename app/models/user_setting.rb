@@ -16,6 +16,6 @@
 #  index_user_settings_on_user_id  (user_id)
 #
 
-class UserSettings < ApplicationRecord
+class UserSetting < ApplicationRecord
   belongs_to :user
 end

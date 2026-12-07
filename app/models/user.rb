@@ -39,7 +39,8 @@ class User < ApplicationRecord
          :confirmable, :lockable, :timeoutable,
          :trackable, :omniauthable
 
-  has_one :user_settings, dependent: :destroy
+  has_one :user_setting, dependent: :destroy
+  has_one :user_permission, dependent: :destroy
   has_one :user_profile, dependent: :destroy
   has_many :user_credentials, dependent: :destroy
 
@@ -48,7 +49,8 @@ class User < ApplicationRecord
   private
 
   def create_user_associations
-    UserSettings.create!(user_id: self.id)
-    UserProfile.create!(user_id: self.id)
+    UserSetting.create!(user: self)
+    UserProfile.create!(user: self)
+    UserPermission.create!(user: self)
   end
 end

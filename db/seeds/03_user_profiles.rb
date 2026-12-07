@@ -1,6 +1,5 @@
 User.all.each do |user|
-  next if user.user_profile.present?
-  user.user_profile.create!(
+  user.user_profile.update!(
     bio: Faker::Lorem.paragraph
   )
 end

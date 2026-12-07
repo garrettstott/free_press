@@ -41,6 +41,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_26_170651) do
 
   create_table "user_credentials", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.text "description"
+    t.string "name", null: false
     t.json "notes"
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false

@@ -1,6 +1,5 @@
 User.all.each do |user|
-  next if user.user_settings.present?
-  user.user_settings.create!(
+  user.user_settings.update!(
     comment: true,
     contributor: false,
     locked: false,

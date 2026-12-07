@@ -43,6 +43,7 @@ class User < ApplicationRecord
   has_one :user_permission, dependent: :destroy
   has_one :user_profile, dependent: :destroy
   has_many :user_credentials, dependent: :destroy
+  has_many :articles
 
   after_create :create_user_associations
 

@@ -6,6 +6,7 @@
 #  user_id    :integer          not null
 #  title      :string(255)      not null
 #  edited     :boolean          default(FALSE), not null
+#  published  :boolean          default(FALSE), not null
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #

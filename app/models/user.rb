@@ -44,7 +44,7 @@ class User < ApplicationRecord
   has_one :user_profile, dependent: :destroy
   has_many :user_credentials, dependent: :destroy
   has_many :articles
-  has_many :article_comments
+  has_many :comments
 
   after_create :create_user_associations
 
